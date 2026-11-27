@@ -86,7 +86,7 @@ type: custom:orrery-card
 | `show_jupiter_moons` | `false` | Io, Europa, Ganymede and Callisto around Jupiter. Their distances are compressed so you can see them; their directions are real. |
 | `show_home` | `false` | A needle from Earth towards the sky straight above your home, from the location in Settings → System → General. Solid while the Sun is up there, dashed at night. |
 | `show_eclipses` | `false` | Buttons next to the date that jump to the previous or next solar or lunar eclipse. Needs `show_controls`. |
-| `ambient_motion` | `true` | Slowly rotates the Sun. Turn it off to save power on a wall tablet. It's always off if your device asks for reduced motion. |
+| `ambient_motion` | `false` | Slowly rotates the Sun. It keeps the screen redrawing, so leave it off on a wall tablet. It's always off if your device asks for reduced motion. |
 
 The card follows your Home Assistant language: English, German, French, Italian, Spanish, Portuguese, Dutch, Swedish, Danish, Norwegian (Bokmål, also used for Nynorsk), Finnish, Chinese (Simplified) or Japanese. Any other language falls back to English. Dates are written the way your language writes them (FEB 6, 2027 in US English, 6. FEB 2027 in German, 2027年2月6日 in Japanese), or in the order set under Date format in your Home Assistant profile. Times follow the profile's 12/24-hour setting.
 
@@ -135,7 +135,6 @@ A display-only card for a wall tablet:
 ```yaml
 type: custom:orrery-card
 show_controls: false
-ambient_motion: false
 ```
 
 The inner planets, with exaggerated tilts, drawn on your theme:

@@ -68,7 +68,7 @@ describe("editor round trip", () => {
   it("shows every option with its default, so toggles that default to on are drawn on", () => {
     const shown = withDefaults({ type: "custom:orrery-card" });
     expect(shown.show_controls).toBe(true);
-    expect(shown.ambient_motion).toBe(true);
+    expect(shown.ambient_motion).toBe(false);
     expect(shown.scale).toBe("log");
     expect(shown.appearance).toBe("space");
     expect(shown.tilt).toBe(1);

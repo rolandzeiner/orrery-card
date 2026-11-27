@@ -106,8 +106,8 @@ describe("group summaries", () => {
     expect(line("sky", { show_pluto: true, show_jupiter_moons: true, show_home: true })).toBe(
       "Everything shown",
     );
-    expect(line("sky", { show_pluto: true, ambient_motion: false })).toBe(
-      "Default layers · with Pluto · Sun at rest",
+    expect(line("sky", { show_pluto: true, ambient_motion: true })).toBe(
+      "Default layers · with Pluto · Rotating Sun",
     );
     expect(groupSummary("sky", { show_pluto: true, show_home: true }, tr("de"), "de")).toBe(
       "Standard-Ebenen · mit Pluto und deinem Zuhause",
