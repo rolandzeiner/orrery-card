@@ -11,7 +11,6 @@ import { css } from "lit";
 //   --orrery-font            canvas + controls font        (default: HA font)
 export const cardStyles = css`
   :host {
-    color-scheme: light dark;
     display: block;
 
     container-type: inline-size;
@@ -455,7 +454,9 @@ export const cardStyles = css`
 
   /* ── Narrow cards ─────────────────────────────────────────────────── */
   @container orrery-card (inline-size < 360px) {
-    :host {
+    /* On ha-card, not :host: the host is the container, and a container
+       never matches its own query. */
+    ha-card {
       --orr-pad-x: var(--ha-space-3, 12px);
       --orr-control-size: 36px;
     }
