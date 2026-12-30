@@ -3,7 +3,7 @@
  *  renderer reads (gradients, measureText) return plausible shapes.
  *  Like a real browser, a gradient rejects an empty colour — the failure
  *  that once left the sky black. */
-export interface FakeContext {
+interface FakeContext {
   calls: Array<[string, unknown[]]>;
   ctx: CanvasRenderingContext2D;
   texts(): string[];

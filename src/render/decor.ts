@@ -7,7 +7,7 @@ function seeded(seed: number): () => number {
   return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
 }
 
-export interface Star {
+interface Star {
   dir: Vec3;
   alpha: number;
   size: number;
@@ -29,7 +29,7 @@ export function makeStars(count: number, seed = 7): Star[] {
   return stars;
 }
 
-export interface Asteroid {
+interface Asteroid {
   /** Semi-major axis, AU. */
   a: number;
   inc: number;
@@ -74,7 +74,7 @@ export function asteroidPosition(ast: Asteroid, daysSinceJ2000: number, out: Vec
   return out;
 }
 
-export interface Wireframe {
+interface Wireframe {
   vertices: ReadonlyArray<Vec3>;
   edges: ReadonlyArray<readonly [number, number]>;
 }

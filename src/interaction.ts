@@ -45,7 +45,7 @@ export function moveToDate(
 const KEY_STEP = (5 * Math.PI) / 180;
 const KEY_ZOOM = 1.15;
 
-export type ViewCommand =
+type ViewCommand =
   | { kind: "rotate"; az: number; el: number }
   | { kind: "zoom"; factor: number }
   | { kind: "reset" };
@@ -73,7 +73,7 @@ const TILT_PER_PX = 0.006;
 /** Movement (px, |dx| + |dy|) below which a press still counts as a tap. */
 export const TAP_SLOP = 4;
 
-export type GestureUpdate = { az: number; el: number } | { zoom: number };
+type GestureUpdate = { az: number; el: number } | { zoom: number };
 
 interface Point {
   x: number;

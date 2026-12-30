@@ -25,7 +25,7 @@ import { tileImage } from "./editor-art";
 import type { HaFormSchema, HASelector, ResolvedConfig } from "./types";
 
 /** Every option the editor offers, keyed as the user writes it in YAML. */
-export type FieldName =
+type FieldName =
   | "title"
   | "scale"
   | "tilt"

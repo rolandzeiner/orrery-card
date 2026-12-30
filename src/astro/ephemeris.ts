@@ -47,7 +47,7 @@ export function unit(v: Vec3): Vec3 {
 
 // ── Orbits ───────────────────────────────────────────────────────────────
 
-export interface Orbit {
+interface Orbit {
   /** Time the samples are centred on. */
   t0: number;
   /** `n` positions evenly spaced in TIME over one period, starting half a
@@ -81,7 +81,7 @@ export type TickLabel =
   | { kind: "month"; year: number; month: number }
   | { kind: "year"; year: number; span: number };
 
-export interface Tick {
+interface Tick {
   t: number;
   pos: Vec3;
   major: boolean;
@@ -181,7 +181,7 @@ export interface SkySnapshot {
 }
 
 /** What a snapshot computes beyond the planets, when a layer needs it. */
-export interface SnapshotExtras {
+interface SnapshotExtras {
   home?: HomeLocation | null;
   jupiterMoons?: boolean;
 }
@@ -219,7 +219,7 @@ export function homeZenith(t: number, home: HomeLocation): Vec3 {
   return unit(toEcliptic(ObserverVector(new Date(t), observerAt(home), false)));
 }
 
-export interface JupiterMoonDef {
+interface JupiterMoonDef {
   key: "io" | "europa" | "ganymede" | "callisto";
   /** Semi-major axis, km. */
   km: number;
@@ -243,7 +243,7 @@ export function jupiterMoonDirs(t: number): Vec3[] {
   );
 }
 
-export interface PlanetDetails {
+interface PlanetDetails {
   sunAu: number;
   earthAu: number;
   /** IAU constellation name as seen from Earth, e.g. "Cancer". */

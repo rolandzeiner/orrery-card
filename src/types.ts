@@ -93,17 +93,17 @@ export type HASelector =
       };
     };
 
-export interface HaFormSelectorSchema {
+interface HaFormSelectorSchema {
   name: string;
   required?: boolean;
   selector: HASelector;
 }
-export interface HaFormGridSchema {
+interface HaFormGridSchema {
   type: "grid";
   name: "";
   schema: ReadonlyArray<HaFormSchema>;
 }
-export interface HaFormExpandableSchema {
+interface HaFormExpandableSchema {
   type: "expandable";
   name: string;
   title?: string;

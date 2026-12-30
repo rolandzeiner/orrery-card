@@ -41,7 +41,7 @@ export function resolveTimeZone(hass: HomeAssistant | undefined): string | undef
 
 /** HA's date-format profile setting. "language" (the default) and "system"
  *  take the order and separators from a locale; the other three fix the order. */
-export type DateOrder = "language" | "system" | "DMY" | "MDY" | "YMD";
+type DateOrder = "language" | "system" | "DMY" | "MDY" | "YMD";
 
 const FIXED_ORDERS = {
   DMY: ["day", "month", "year"],

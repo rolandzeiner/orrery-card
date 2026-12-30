@@ -2,7 +2,7 @@ import { Body } from "astronomy-engine";
 
 /** How an orbit is ticked. Ticks are equal steps of time, so their spacing
  *  along the orbit shows how fast the planet moves there. */
-export type TickSpec =
+type TickSpec =
   | { kind: "days"; step: number }
   | { kind: "months" }
   | { kind: "years"; step: number; labelEvery: number };
