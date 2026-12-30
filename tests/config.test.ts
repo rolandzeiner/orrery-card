@@ -9,9 +9,9 @@ describe("resolveConfig", () => {
   });
 
   it("maps the YAML flags onto the resolved shape", () => {
-    const cfg = resolveConfig({ show_controls: false, ambient_motion: false, show_moon: false });
+    const cfg = resolveConfig({ show_controls: false, ambient_motion: true, show_moon: false });
     expect(cfg.showControls).toBe(false);
-    expect(cfg.ambientMotion).toBe(false);
+    expect(cfg.ambientMotion).toBe(true);
     expect(cfg.showMoon).toBe(false);
     expect(cfg.showBelt).toBe(true);
   });

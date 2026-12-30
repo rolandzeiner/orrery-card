@@ -44,7 +44,7 @@ describe("editor fields", () => {
     it(`summarises every group in words, never keys (${lang})`, () => {
       const configs = [
         {},
-        { show_pluto: true, ambient_motion: false, tilt: 2.5, scale: "true", view: "inner" },
+        { show_pluto: true, ambient_motion: true, tilt: 2.5, scale: "true", view: "inner" },
         { show_labels: false, show_moon: false, show_belt: false, show_controls: false },
       ];
       for (const config of configs)
