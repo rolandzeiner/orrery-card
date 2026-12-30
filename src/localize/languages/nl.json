@@ -88,7 +88,7 @@
     "title": "Titel",
     "title_helper": "Optioneel. Laat leeg voor geen kop.",
     "scale": "Afstandsschaal",
-    "scale_helper": "Log past alle planeten op de kaart. Op schaal toont de echte afstanden, dus je zoomt in om de binnenste planeten te zien.",
+    "scale_helper": "Met Log passen alle planeten op de kaart. Op schaal toont de echte afstanden, dus je zoomt in om de binnenste planeten te zien.",
     "scale_log": "Log (samengedrukt)",
     "scale_sqrt": "Vierkantswortel",
     "scale_true": "Op schaal",
@@ -123,7 +123,7 @@
     "show_eclipses": "Knoppen voor verduisteringen",
     "show_eclipses_helper": "Spring naar de vorige of volgende zons- of maansverduistering. Werkt alleen met de tijdbediening.",
     "ambient_motion": "Draaiende zon",
-    "ambient_motion_helper": "Houdt de kaart in beweging. Zet dit uit om stroom te sparen op wandtablets.",
+    "ambient_motion_helper": "Houdt de kaart in beweging. Dat kost stroom op wandtablets.",
     "groups": {
       "sky": "Hemel",
       "view": "Weergave",

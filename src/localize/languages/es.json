@@ -123,7 +123,7 @@
     "show_eclipses": "Botones de eclipse",
     "show_eclipses_helper": "Salta al eclipse solar o lunar anterior o siguiente. Necesita los controles de tiempo.",
     "ambient_motion": "Sol giratorio",
-    "ambient_motion_helper": "Mantiene la tarjeta en movimiento. Desactívalo para ahorrar energía en tabletas de pared.",
+    "ambient_motion_helper": "Mantiene la tarjeta en movimiento, lo que gasta energía en las tabletas de pared.",
     "groups": {
       "sky": "Cielo",
       "view": "Vista",

@@ -123,7 +123,7 @@
     "show_eclipses": "Pulsanti eclissi",
     "show_eclipses_helper": "Passa all'eclissi solare o lunare precedente o successiva. Richiede i controlli del tempo.",
     "ambient_motion": "Sole rotante",
-    "ambient_motion_helper": "Mantiene la scheda in movimento. Disattivalo per risparmiare energia sui tablet a parete.",
+    "ambient_motion_helper": "Mantiene la scheda in movimento e consuma energia sui tablet a parete.",
     "groups": {
       "sky": "Cielo",
       "view": "Vista",

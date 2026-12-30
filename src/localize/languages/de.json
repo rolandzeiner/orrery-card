@@ -123,7 +123,7 @@
     "show_eclipses": "Finsternis-Tasten",
     "show_eclipses_helper": "Springe zur vorigen oder nächsten Sonnen- oder Mondfinsternis. Braucht die Zeitsteuerung.",
     "ambient_motion": "Rotierende Sonne",
-    "ambient_motion_helper": "Hält die Karte in Bewegung. Schalte das aus, um auf Wandtablets Strom zu sparen.",
+    "ambient_motion_helper": "Hält die Karte in Bewegung. Das kostet auf Wandtablets Strom.",
     "groups": {
       "sky": "Himmel",
       "view": "Ansicht",

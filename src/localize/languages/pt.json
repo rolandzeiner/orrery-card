@@ -123,7 +123,7 @@
     "show_eclipses": "Botões de eclipse",
     "show_eclipses_helper": "Pule para o eclipse solar ou lunar anterior ou seguinte. Requer os controles de tempo.",
     "ambient_motion": "Sol girando",
-    "ambient_motion_helper": "Mantém o cartão em movimento. Desative para economizar energia em tablets de parede.",
+    "ambient_motion_helper": "Mantém o cartão em movimento, o que gasta energia em tablets de parede.",
     "groups": {
       "sky": "Céu",
       "view": "Vista",

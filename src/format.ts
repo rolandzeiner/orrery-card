@@ -39,15 +39,29 @@ export function resolveTimeZone(hass: HomeAssistant | undefined): string | undef
   return undefined;
 }
 
-/** HA's date-format profile setting. "language" (the default) and "system"
- *  take the order and separators from a locale; the other three fix the order. */
-type DateOrder = "language" | "system" | "DMY" | "MDY" | "YMD";
-
 const FIXED_ORDERS = {
   DMY: ["day", "month", "year"],
   MDY: ["month", "day", "year"],
   YMD: ["year", "month", "day"],
 } as const;
+type FixedOrder = keyof typeof FIXED_ORDERS;
+
+/** HA's date-format profile setting. "language" (the default) writes dates the
+ *  language's way, "system" takes the order from the browser's locale, and the
+ *  other three name it. */
+type DateOrder = "language" | "system" | FixedOrder;
+
+const isFixedOrder = (order: string): order is FixedOrder => Object.hasOwn(FIXED_ORDERS, order);
+
+/** The order a locale writes a date in, "DMY" for German. No locale is the
+ *  browser's. */
+function localeOrder(locale: string | undefined): string {
+  const letters: Partial<Record<string, string>> = { day: "D", month: "M", year: "Y" };
+  return new Intl.DateTimeFormat(locale, { day: "numeric", month: "numeric", year: "numeric" })
+    .formatToParts(0)
+    .map((part) => letters[part.type] ?? "")
+    .join("");
+}
 
 export function resolveDateOrder(hass: HomeAssistant | undefined): DateOrder {
   const pref = hass?.locale?.date_format;
@@ -79,17 +93,19 @@ export class CardFormat implements Texts {
   private readonly percent: Intl.NumberFormat;
   private readonly date: Intl.DateTimeFormat;
   private readonly spoken: Intl.DateTimeFormat;
-  /** Where dates take their order and words from; undefined is the browser's locale. */
-  private readonly dateLocale: string | undefined;
+  /** Set when the date order isn't the language's own. */
+  private readonly fixedOrder: FixedOrder | undefined;
 
   constructor(
     readonly lang: string,
     readonly timeZone: string | undefined,
     hour12: boolean | undefined,
-    private readonly dateOrder: DateOrder = "language",
+    dateOrder: DateOrder = "language",
   ) {
-    const tz = timeZone ? { timeZone } : {};
-    const monthFmt = new Intl.DateTimeFormat(lang, { month: "short", timeZone: "UTC" });
+    // Gregorian in every language, like the date input and the orbit's year
+    // marks: Thai and Persian would count their own years.
+    const tz = { calendar: "gregory", ...(timeZone ? { timeZone } : {}) };
+    const monthFmt = new Intl.DateTimeFormat(lang, { ...tz, month: "short", timeZone: "UTC" });
     this.months = Array.from({ length: 12 }, (_, m) =>
       clean(monthFmt.format(Date.UTC(2001, m, 15))),
     );
@@ -114,15 +130,17 @@ export class CardFormat implements Texts {
     });
     this.relative = new Intl.RelativeTimeFormat(lang, { numeric: "auto" });
     this.percent = new Intl.NumberFormat(lang, { style: "percent", maximumFractionDigits: 0 });
-    // "system" writes dates the way the browser's locale does, as HA itself does.
-    this.dateLocale = dateOrder === "system" ? undefined : lang;
-    this.date = new Intl.DateTimeFormat(this.dateLocale, {
+    // Only the order comes from the browser: the words stay in the card's
+    // language, like everything around them.
+    const order = dateOrder === "system" ? localeOrder(undefined) : dateOrder;
+    this.fixedOrder = isFixedOrder(order) && order !== localeOrder(lang) ? order : undefined;
+    this.date = new Intl.DateTimeFormat(lang, {
       ...tz,
       day: "numeric",
       month: "short",
       year: "numeric",
     });
-    this.spoken = new Intl.DateTimeFormat(this.dateLocale, { ...tz, dateStyle: "long" });
+    this.spoken = new Intl.DateTimeFormat(lang, { ...tz, dateStyle: "long" });
   }
 
   t(key: string, vars?: Record<string, string | number>): string {
@@ -176,20 +194,25 @@ export class CardFormat implements Texts {
     return this.spoken.format(t);
   }
 
-  /** The big date: the locale's own order, words and separators ("FEB 6,
-   *  2027", "6. FEB 2027", "6.2.2027", "2027年2月6日"), or the order fixed in
+  /** The big date: the language's own order, words and separators ("FEB 6,
+   *  2027", "6. FEB 2027", "6.2.2027", "2027年2月6日"), or another order set in
    *  the HA profile, with the month as a word ("6 FEB 2027"). */
   private bigDate(t: number, [year, month, day]: [number, number, number]): string {
-    const order = this.dateOrder;
-    if (order === "DMY" || order === "MDY" || order === "YMD") {
+    if (this.fixedOrder) {
       const values = { day: String(day), month: this.monthLabel(month - 1), year: String(year) };
-      return FIXED_ORDERS[order].map((part) => values[part]).join(" ");
+      return FIXED_ORDERS[this.fixedOrder].map((part) => values[part]).join(" ");
     }
     return this.date
       .formatToParts(t)
-      .map((part) => (part.type === "month" ? part.value.replace(/\./g, "") : part.value))
+      .map(({ type, value }) => {
+        if (type === "month") return value.replace(/\./g, "");
+        // Filler words, as in "28 de ago. de 2027", make the line so wide
+        // that it runs into the corner readouts.
+        if (type === "literal" && /\p{Script=Latin}/u.test(value)) return " ";
+        return value;
+      })
       .join("")
-      .toLocaleUpperCase(this.dateLocale);
+      .toLocaleUpperCase(this.lang);
   }
 
   monthLabel(month: number): string {

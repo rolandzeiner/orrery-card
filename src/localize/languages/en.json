@@ -123,7 +123,7 @@
     "show_eclipses": "Eclipse buttons",
     "show_eclipses_helper": "Jump to the previous or next solar or lunar eclipse. Needs the time controls.",
     "ambient_motion": "Rotating Sun",
-    "ambient_motion_helper": "Keeps the card moving. Turn it off to save power on wall tablets.",
+    "ambient_motion_helper": "Keeps the card moving, which costs power on wall tablets.",
     "groups": {
       "sky": "Sky",
       "view": "View",

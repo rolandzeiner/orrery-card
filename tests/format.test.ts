@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vite-plus/test";
+import { describe, expect, it, vi } from "vite-plus/test";
 
 import { CardFormat, resolveDateOrder, resolveHour12, resolveTimeZone } from "../src/format";
 
@@ -31,12 +31,40 @@ describe("CardFormat.dateLine", () => {
     expect(big("ko")).toBe("2026년 9월 26일");
   });
 
+  it("leaves out the filler words that make the line too wide", () => {
+    expect(new CardFormat("pt", "UTC", undefined).dateLine(t, base).big).toBe("26 SET 2026");
+  });
+
+  it("counts Gregorian years in every language, like the date input", () => {
+    expect(new CardFormat("th", "UTC", undefined).dateLine(t, base).big).toMatch(/ 2026$/);
+    expect(new CardFormat("th", "UTC", undefined).spokenDate(t)).toMatch(/2026/);
+  });
+
   it("follows the date order fixed in the HA profile", () => {
     const big = (order: "DMY" | "MDY" | "YMD"): string =>
       new CardFormat("en", "UTC", false, order).dateLine(t, base).big;
     expect(big("DMY")).toBe("26 SEP 2026");
-    expect(big("MDY")).toBe("SEP 26 2026");
+    expect(big("MDY")).toBe("SEP 26, 2026");
     expect(big("YMD")).toBe("2026 SEP 26");
+  });
+
+  it("writes a fixed order the language's way when it is the language's own", () => {
+    const big = (lang: string, order: "DMY" | "YMD"): string =>
+      new CardFormat(lang, "UTC", undefined, order).dateLine(t, base).big;
+    expect(big("ja", "YMD")).toBe("2026年9月26日");
+    expect(big("de", "DMY")).toMatch(/^26\. SEPT? 2026$/);
+  });
+
+  it("takes only the order from the browser, never its words", () => {
+    const RealFormat = Intl.DateTimeFormat;
+    // No locale given means the browser's: here an American one.
+    vi.spyOn(Intl, "DateTimeFormat").mockImplementation(function (locale, options) {
+      return new RealFormat(locale ?? "en-US", options);
+    });
+    const fmt = new CardFormat("de", "UTC", undefined, "system");
+    vi.restoreAllMocks();
+    expect(fmt.dateLine(t, base).big).toMatch(/^SEPT? 26 2026$/);
+    expect(fmt.spokenDate(t)).toBe("26. September 2026");
   });
 
   it("writes the date out for screen readers", () => {

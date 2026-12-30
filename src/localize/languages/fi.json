@@ -123,7 +123,7 @@
     "show_eclipses": "Pimennyspainikkeet",
     "show_eclipses_helper": "Siirry edelliseen tai seuraavaan auringon- tai kuunpimennykseen. Vaatii ajan säätimet.",
     "ambient_motion": "Pyörivä Aurinko",
-    "ambient_motion_helper": "Pitää kortin liikkeessä. Poista käytöstä säästääksesi virtaa seinätableteissa.",
+    "ambient_motion_helper": "Pitää kortin liikkeessä, mikä kuluttaa virtaa seinätableteissa.",
     "groups": {
       "sky": "Taivas",
       "view": "Näkymä",

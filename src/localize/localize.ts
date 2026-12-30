@@ -97,9 +97,13 @@ export function localize(
 export function resolveLang(
   hass: { locale?: { language?: string }; language?: string } | undefined | null,
 ): string {
-  return (
+  const lang =
     hass?.locale?.language ??
     hass?.language ??
-    (typeof navigator !== "undefined" ? navigator.language : "en")
-  );
+    (typeof navigator !== "undefined" ? navigator.language : "en");
+  // Intl gets the alias too. Chrome has no Nynorsk data and would write dates
+  // and numbers in the browser's language, between Bokmål words.
+  const [code = ""] = lang.split(/[-_]/);
+  const alias = ALIASES[code.toLowerCase()];
+  return alias ? alias + lang.slice(code.length) : lang;
 }

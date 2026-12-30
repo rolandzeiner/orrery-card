@@ -123,7 +123,7 @@
     "show_eclipses": "Boutons d'éclipse",
     "show_eclipses_helper": "Passez à l'éclipse solaire ou lunaire précédente ou suivante. Nécessite les commandes de temps.",
     "ambient_motion": "Soleil en rotation",
-    "ambient_motion_helper": "Garde la carte en mouvement. Désactivez-le pour économiser l'énergie sur les tablettes murales.",
+    "ambient_motion_helper": "Garde la carte en mouvement, ce qui consomme de l'énergie sur les tablettes murales.",
     "groups": {
       "sky": "Ciel",
       "view": "Vue",

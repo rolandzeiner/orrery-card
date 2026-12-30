@@ -123,7 +123,7 @@
     "show_eclipses": "日月食按钮",
     "show_eclipses_helper": "跳转到上一次或下一次日食或月食。需要开启时间控制。",
     "ambient_motion": "旋转的太阳",
-    "ambient_motion_helper": "让卡片保持动态。在壁挂平板上关闭可以省电。",
+    "ambient_motion_helper": "让卡片保持动态，在壁挂平板上会更耗电。",
     "groups": {
       "sky": "天空",
       "view": "视图",

@@ -230,7 +230,12 @@ export const cardStyles = css`
     background: color-mix(in srgb, var(--orr-raise) 85%, transparent);
     color: var(--orr-ink);
     font-size: var(--ha-font-size-s, 0.857rem);
-    white-space: nowrap;
+    /* Its own width up to the card's, not the half that is left of 50%. */
+    box-sizing: border-box;
+    inline-size: max-content;
+    max-inline-size: calc(100% - 2 * var(--ha-space-2, 8px));
+    text-align: center;
+    text-wrap: balance;
     pointer-events: none;
   }
 

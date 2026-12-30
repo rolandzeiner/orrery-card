@@ -123,7 +123,7 @@
     "show_eclipses": "Förmörkelseknappar",
     "show_eclipses_helper": "Hoppa till föregående eller nästa sol- eller månförmörkelse. Kräver tidsreglagen.",
     "ambient_motion": "Roterande sol",
-    "ambient_motion_helper": "Håller kortet i rörelse. Stäng av det för att spara ström på surfplattor på väggen.",
+    "ambient_motion_helper": "Håller kortet i rörelse, vilket drar ström på surfplattor på väggen.",
     "groups": {
       "sky": "Himlen",
       "view": "Vy",

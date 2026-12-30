@@ -123,7 +123,7 @@
     "show_eclipses": "Formørkelsesknapper",
     "show_eclipses_helper": "Spring til forrige eller næste sol- eller måneformørkelse. Kræver tidsstyringen.",
     "ambient_motion": "Roterende sol",
-    "ambient_motion_helper": "Holder kortet i bevægelse. Slå det fra for at spare strøm på vægtablets.",
+    "ambient_motion_helper": "Holder kortet i bevægelse, hvilket bruger strøm på vægtablets.",
     "groups": {
       "sky": "Himlen",
       "view": "Visning",

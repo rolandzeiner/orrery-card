@@ -3,7 +3,7 @@ import { describe, expect, it } from "vite-plus/test";
 import en from "../src/localize/languages/en.json";
 import de from "../src/localize/languages/de.json";
 import { CARD_VERSION } from "../src/const";
-import { localize } from "../src/localize/localize";
+import { localize, resolveLang } from "../src/localize/localize";
 import pkg from "../package.json";
 import { sorted } from "../src/sorted";
 
@@ -59,6 +59,10 @@ describe("translations", () => {
   it("serves Bokmål for plain Norwegian and Nynorsk", () => {
     expect(localize("planet.earth", "no")).toBe("Jorden");
     expect(localize("planet.earth", "nn-NO")).toBe("Jorden");
+    // Intl reads the resolved tag, so dates and numbers follow.
+    expect(resolveLang({ locale: { language: "nn" } })).toBe("nb");
+    expect(resolveLang({ language: "no-NO" })).toBe("nb-NO");
+    expect(resolveLang({ language: "de-AT" })).toBe("de-AT");
   });
 
   it("falls back to English for a language it doesn't bundle", () => {
