@@ -227,7 +227,7 @@ export class OrreryCard extends LitElement {
   protected override updated(changed: PropertyValues<this>): void {
     if (changed.has("hass")) this._hassKey = this._hassFingerprint();
     this._refreshPalette(false);
-    // The formatter depends on hass (language, zone, clock); swap it in.
+    // The formatter depends on hass (language, zone, date order, clock); swap it in.
     if (this._renderer && changed.has("hass")) {
       this._renderer.setTexts(this._fmt());
       this._renderer.setHome(resolveHome(this.hass));

@@ -56,16 +56,16 @@ function resolveTranslation(path: string, dictionary: Record<string, unknown>): 
   return typeof value === "string" ? value : undefined;
 }
 
-/** The bundled language for a BCP-47 tag: region and script dropped,
- *  aliases applied. "zh-Hant" → "zh", "nn-NO" → "nb". */
+/** The language code to look up for a BCP-47 tag: region and script dropped,
+ *  aliases applied. "zh-Hant" → "zh", "nn-NO" → "nb". It may not be bundled;
+ *  `localize` then falls back to English. */
 function baseLanguage(lang: string | undefined): string {
   const code = (lang ?? "en").toLowerCase().split(/[-_]/)[0] || "en";
   return ALIASES[code] ?? code;
 }
 
-/** Translate a dot-path key. Pass `hass.locale?.language` (or
- *  `navigator.language` at module-init time, before hass is available)
- *  as `lang`. Optional `vars` does `{name}` substitution. */
+/** Translate a dot-path key. Pass `resolveLang(hass)` as `lang`. Optional
+ *  `vars` does `{name}` substitution. */
 export function localize(
   key: string,
   lang?: string,

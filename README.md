@@ -99,7 +99,7 @@ The card follows your Home Assistant language: English, German, French, Italian,
 | `kenobi` | bright yellow | red | black sky, pale gold text |
 | `spock` | orange | lavender blue | black sky, peach text |
 
-The colour theme and the background combine freely. With `appearance: theme` on a light dashboard, each theme switches to darker shades of its colours, so small text stays readable on white.
+The colour theme and the background combine freely. With `appearance: theme` on a light dashboard, `vibe`, `kenobi` and `spock` switch to darker shades of their colours, so small text stays readable on white. `ha` keeps your theme's own.
 
 *Kenobi* and *Spock* are fan-made colour schemes. They aren't affiliated with or endorsed by the owners of those characters.
 

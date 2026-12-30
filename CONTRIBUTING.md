@@ -18,7 +18,7 @@ Before a PR, run the gate in *Verification gate*. It is what CI runs, so failing
 - For anything bigger than a fix, open an issue first so the shape is agreed before the code is written.
 - Conventional commits: `feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`. A subject line, then bullets that say what changed and why.
 - The built bundle is committed and travels with the `src/` change that produced it: users install through the Marketplace and never run `npm`, and CI fails when the committed bundle differs from a fresh build by a byte.
-- Releases are the maintainer's: a `dev → main` PR, squash-merged, then a tag from `main`. Publishing the release runs `release.yml`, which attaches every `dist/*.js`. If the job fails, `gh workflow run release.yml -f tag=vX.Y.Z` re-runs it against the existing tag. The workflow refuses a tag that disagrees with `package.json`.
+- Releases are the maintainer's: a `dev → main` PR, squash-merged, then a tag from `main`. Publishing the release runs `release.yml`, which attaches the bundle `hacs.json` names, `dist/orrery-card.js`. If the job fails, `gh workflow run release.yml -f tag=vX.Y.Z` re-runs it against the existing tag. The workflow refuses a tag that disagrees with `package.json`.
 - Contributions are accepted under the repo's MIT licence.
 
 ## Card toolchain
@@ -87,6 +87,7 @@ The suites are in `tests/` and import from `vite-plus/test`. Most run in plain N
 | `format.test.ts`, `i18n.test.ts` | localised text, language key and placeholder parity, the version pair |
 | `card.test.ts`, `grid-cell.test.ts` | the card contract and the grid-cell fill |
 | `palette.test.ts` | reading the theme's colours into the canvas palette, and failing a read that came back unresolved or all one colour |
+| `css-guards.test.ts` | two stylesheet rules that fail silently: the host inherits its colour scheme, and the narrow tier sits on `ha-card` |
 | `toolchain.test.ts` | the `vite` override |
 | `strip-css-comments.test.ts` | the build's CSS plugin, the portfolio's canonical copy like the plugin itself |
 
@@ -142,7 +143,7 @@ grep -c "BSD-3-Clause" dist/orrery-card.js
 2. Import it in `src/localize/localize.ts` the way the others are imported (`import * as pl from "./languages/pl.json"`) and add it to `LANGUAGE_REGISTRY`. A code that should read another language instead of English goes in `ALIASES` (Nynorsk reads Bokmål).
 3. Run `npm test`. It checks that every file in `languages/` is registered and has the same keys and placeholders as English.
 
-Missing keys fall back to English, so a partial translation is still a useful PR. German uses du, never Sie. Dates, weekdays and number formats come from the browser's `Intl`, so they don't need translating. Constellation names stay in Latin, as the IAU names them.
+The tests want every key, so leave what you can't translate in English: a partial translation is still a useful PR. German uses du, never Sie. Dates, weekdays and number formats come from the browser's `Intl`, so they don't need translating. Constellation names stay in Latin, as the IAU names them.
 
 ## Where things are
 

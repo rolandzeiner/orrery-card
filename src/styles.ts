@@ -4,8 +4,8 @@ import { css } from "lit";
 // the boundary, so var(--primary-text-color) etc. follow the HA theme.
 //
 // Token tiers (ha-portfolio-design §4): HA design-system tokens first, then
-// this card's own --orr-* namespace. Two user-facing overrides are read from
-// a theme or card-mod:
+// this card's own --orr-* namespace. Three user-facing overrides are read
+// from a theme or card-mod:
 //   --orrery-accent-color    planets, "now" state         (default cyan)
 //   --orrery-accent-2-color  the Sun, the selected planet (default violet)
 //   --orrery-font            canvas + controls font        (default: HA font)
@@ -108,9 +108,10 @@ export const cardStyles = css`
 
   /* ── Colour themes ───────────────────────────────────────────────────
      Layered over the appearance above: every theme sets the two accents;
-     in the space appearance it also sets the sky and the neutrals. Vibe is
-     the base, so it needs no rules of its own. Each theme's light-card
-     accents are darker, to keep small labels at 4.5:1 on white. The
+     in the space appearance Kenobi and Spock also set the sky and the
+     neutrals. Vibe is the base, so it needs no rules of its own. The
+     light-card accents of these three are darker, to keep small labels at
+     4.5:1 on white; the HA theme's are whatever the active theme sets. The
      --orrery-accent-color / --orrery-accent-2-color overrides still win. */
 
   /* HA theme: the active theme's primary and accent colours, on Vibe's
@@ -369,8 +370,8 @@ export const cardStyles = css`
   }
   .chip select {
     padding-inline-end: 30px;
-    /* Size to the chosen speed, not the longest option (Chromium, Safari
-       26+). Elsewhere the chip is just a little wider. */
+    /* Size to the chosen speed, not the longest option. A browser without
+       field-sizing just gets a slightly wider chip. */
     field-sizing: content;
   }
   .chip .chevron {

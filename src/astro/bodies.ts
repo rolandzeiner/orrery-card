@@ -19,7 +19,7 @@ export interface PlanetDef {
   size: number;
   ticks: TickSpec;
   /** Which side of the orbit its tick labels go: 1 outward, -1 inward.
-   *  Alternated so labels of neighbouring orbits don't share a gap. */
+   *  Chosen so labels of neighbouring orbits don't share a gap. */
   labelSide: 1 | -1;
 }
 

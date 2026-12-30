@@ -7,8 +7,8 @@
 // from it.
 import { defineConfig } from "vite-plus";
 
-// Strips comments and indentation from the css templates (the canonical
-// copy's header says why and how it is wired).
+// Strips comments and indentation from the css templates (the file's header
+// says why and how it is wired).
 import stripCssComments from "./scripts/strip-css-comments.mjs";
 
 // MUST be a legal comment — `/*! ... */` — not `//`. The minifier strips

@@ -65,7 +65,7 @@ export interface ResolvedConfig {
   ambientMotion: boolean;
 }
 
-// ── ha-form schema (for getConfigForm) ──────────────────────────────────
+// ── ha-form schema (for the editor) ─────────────────────────────────────
 // Subset of HA selector keys; canonical list lives in HA frontend
 // src/data/selector.ts.
 export type HASelector =

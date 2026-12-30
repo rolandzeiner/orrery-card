@@ -169,7 +169,7 @@ export class CardFormat implements Texts {
     return this.t("card.au", { value: this.num(value, digits) });
   }
 
-  /** Light travel time for a distance, as "14 min" or "1.3 h". */
+  /** Light travel time for a distance, as "14 min" or "4.2 h". */
   lightTime(au: number): string {
     const minutes = lightSeconds(au) / 60;
     return minutes >= 90
