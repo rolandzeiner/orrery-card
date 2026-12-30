@@ -53,11 +53,17 @@ type DateOrder = "language" | "system" | FixedOrder;
 
 const isFixedOrder = (order: string): order is FixedOrder => Object.hasOwn(FIXED_ORDERS, order);
 
-/** The order a locale writes a date in, "DMY" for German. No locale is the
- *  browser's. */
+/** The order a locale writes a date in when the month is a word, "DMY" for
+ *  German. In numbers it can be another one: Swedish has 2027-02-06 but
+ *  6 feb. 2027. No locale is the browser's. */
 function localeOrder(locale: string | undefined): string {
   const letters: Partial<Record<string, string>> = { day: "D", month: "M", year: "Y" };
-  return new Intl.DateTimeFormat(locale, { day: "numeric", month: "numeric", year: "numeric" })
+  return new Intl.DateTimeFormat(locale, {
+    calendar: "gregory",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  })
     .formatToParts(0)
     .map((part) => letters[part.type] ?? "")
     .join("");

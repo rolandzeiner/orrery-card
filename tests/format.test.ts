@@ -52,6 +52,8 @@ describe("CardFormat.dateLine", () => {
     const big = (lang: string, order: "DMY" | "YMD"): string =>
       new CardFormat(lang, "UTC", undefined, order).dateLine(t, base).big;
     expect(big("ja", "YMD")).toBe("2026年9月26日");
+    // Swedish leads with the year in numbers only, so YMD is another order.
+    expect(big("sv", "YMD")).toBe("2026 SEP 26");
     expect(big("de", "DMY")).toMatch(/^26\. SEPT? 2026$/);
   });
 
