@@ -39,6 +39,7 @@ interface CardInternals extends HTMLElement {
   updateComplete: Promise<boolean>;
   _t: number;
   _live: boolean;
+  _dirty: boolean;
   _playing: boolean;
   _selected: string | null;
   _eclipse: { event: { body: string; type: string; peak: number } } | null;
@@ -155,6 +156,18 @@ describe("time controls", () => {
     card._t = Date.UTC(2200, 11, 30);
     card._frame(1200);
     expect(card._playing).toBe(false);
+  });
+
+  it("shows the new date when a hass update that changes nothing lands with it", async () => {
+    const card = await mount();
+    // `hass` alone is skipped (shouldUpdate), so the date has to count as a
+    // change of its own.
+    card._t = Date.UTC(2031, 4, 17, 12);
+    card._dirty = true;
+    card._frame(1000);
+    card.hass = { ...hassEn };
+    await card.updateComplete;
+    expect($<HTMLInputElement>(card, 'input[type="date"]').value).toBe("2031-05-17");
   });
 
   it("steps by a day and a month, and Now returns to the live sky", async () => {

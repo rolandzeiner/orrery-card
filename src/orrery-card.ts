@@ -92,8 +92,6 @@ export class OrreryCard extends LitElement {
   @state() private _toast = false;
   /** Set by an eclipse jump; any other move in time clears it. */
   @state() private _eclipse: EclipseStop | null = null;
-  /** Bumped when the date input or readout needs re-rendering. */
-  @state() private _uiRevision = 0;
 
   @query("canvas") private _canvas?: HTMLCanvasElement;
   @query(".stage") private _stage?: HTMLElement;
@@ -372,7 +370,9 @@ export class OrreryCard extends LitElement {
     const key = `${fmt.isoDate(this._t)}|${this._selected}|${Math.floor(this._t / 3_600_000)}|${this._live}`;
     if (key !== this._uiKey) {
       this._uiKey = key;
-      this._uiRevision++;
+      // By name, so that it counts as a change of its own next to `hass`,
+      // which shouldUpdate skips when it comes alone.
+      this.requestUpdate("_t");
     }
   }
 
