@@ -46,6 +46,7 @@ Things in `vite.config.ts` that fail silently if you change them:
 - **Decorators are not configured.** Rolldown reads `tsconfig.json` itself and enables Lit's legacy decorators from it. If that ever regresses, class fields overwrite Lit's accessors and reactivity dies while the build stays green; the suites that mount the real card catch it.
 - **`lint.plugins` replaces Oxlint's defaults.** It names `typescript`, `unicorn` and `oxc` next to `vitest`; drop one and its rules stop running without a word. The `vitest/*` rules fail a committed `.only` or `.skip`, a test without an assertion, a duplicate title, an `expect` inside an `if` and a bare `toThrow()`, and `reportUnusedDisableDirectives` fails a disable comment that no longer suppresses anything.
 - **`lint.options.denyWarnings: true`.** Without it `vp check` exits 0 on warnings, and CI lets them through.
+- **`plugins` runs `scripts/strip-css-comments.mjs` in production builds.** A minifier only minifies JavaScript, and a Lit `css` template's contents are string data, so without it every CSS comment and its indentation ship to users. It is the portfolio's canonical copy, byte for byte (don't edit it here), with its types in `scripts/strip-css-comments.d.mts` and its test in `tests/strip-css-comments.test.ts`; it stays off under `npm run dev` and `vp test`, and it skips a template with a `${…}` in it, so keep the big stylesheets free of those. `.gitignore` re-includes both files by name, which only works under `scripts/*`, never `scripts/`.
 - **`codeSplitting: false`.** The card is one file; a dashboard resource can't load a second chunk the bundler decided on.
 
 **The `vite` override in `package.json` must name the core that the installed `vite-plus` depends on** (`@voidzero-dev/vite-plus-core`, which has its own version number). It keeps npm from installing upstream Vite next to Vite+'s core. Dependabot bumps `vite-plus` but not the override, and `tests/toolchain.test.ts` fails until both match. Bump with `npx --package=vite-plus@<new> vp migrate --no-interactive`, which moves both; `npm install vite-plus@<new>` fails with ERESOLVE.
@@ -87,6 +88,7 @@ The suites are in `tests/` and import from `vite-plus/test`. Most run in plain N
 | `card.test.ts`, `grid-cell.test.ts` | the card contract and the grid-cell fill |
 | `palette.test.ts` | reading the theme's colours into the canvas palette, and failing a read that came back unresolved or all one colour |
 | `toolchain.test.ts` | the `vite` override |
+| `strip-css-comments.test.ts` | the build's CSS plugin, the portfolio's canonical copy like the plugin itself |
 
 A change to what the card does comes with a test that fails without it.
 
