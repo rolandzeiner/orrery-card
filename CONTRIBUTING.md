@@ -48,7 +48,7 @@ Things in `vite.config.ts` that fail silently if you change them:
 - **`lint.options.denyWarnings: true`.** Without it `vp check` exits 0 on warnings, and CI lets them through.
 - **`codeSplitting: false`.** The card is one file; a dashboard resource can't load a second chunk the bundler decided on.
 
-**The `vite` override in `package.json` must name the same version as `vite-plus`.** It keeps npm from installing upstream Vite next to Vite+'s core. Dependabot bumps `vite-plus` but not the override, and `tests/toolchain.test.ts` fails until both match. Bump with `npx --package=vite-plus@<new> vp migrate --no-interactive`, which moves both; `npm install vite-plus@<new>` fails with ERESOLVE.
+**The `vite` override in `package.json` must name the core that the installed `vite-plus` depends on** (`@voidzero-dev/vite-plus-core`, which has its own version number). It keeps npm from installing upstream Vite next to Vite+'s core. Dependabot bumps `vite-plus` but not the override, and `tests/toolchain.test.ts` fails until both match. Bump with `npx --package=vite-plus@<new> vp migrate --no-interactive`, which moves both; `npm install vite-plus@<new>` fails with ERESOLVE.
 
 The build does not type-check. `vp check` is the only thing between a type error and a green build, which is why the gate runs it as its own step. It also catches a backtick inside a Lit `css` or `html` template, comments included, which ends the template early and fails the card at load while the build stays green.
 
@@ -111,7 +111,7 @@ npx vp test run --coverage --coverage.provider=v8 --coverage.reporter=text \
 
 | Package | Pin | Why |
 |---|---|---|
-| `vite-plus` | exact, `package.json` | it decides what the committed bundle looks like; the `vite` override names the same version |
+| `vite-plus` | exact, `package.json` | it decides what the committed bundle looks like; the `vite` override names the core it depends on |
 | `happy-dom` | exact | it decides what the DOM suites see; the sibling cards keep one version |
 | `lit` | caret | maintained, keeps semver |
 | `astronomy-engine` | caret | maintained, keeps semver; its notice must survive the build |
