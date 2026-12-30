@@ -25,7 +25,7 @@ import { tileImage } from "./editor-art";
 import type { HaFormSchema, HASelector, ResolvedConfig } from "./types";
 
 /** Every option the editor offers, keyed as the user writes it in YAML. */
-export type FieldName =
+type FieldName =
   | "title"
   | "scale"
   | "tilt"
@@ -241,7 +241,7 @@ function skySummary(c: ResolvedConfig, t: Translate, lang: string): string {
     const list = new Intl.ListFormat(lang, { type: "conjunction" }).format(extras);
     parts.push(t("editor.summary.with_extras", { list }));
   }
-  if (!c.ambientMotion) parts.push(t("editor.summary.sun_still"));
+  if (c.ambientMotion) parts.push(t("editor.ambient_motion"));
   return parts.join(" · ");
 }
 

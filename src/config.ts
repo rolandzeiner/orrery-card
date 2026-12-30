@@ -27,7 +27,9 @@ export const DEFAULTS: ResolvedConfig = {
   showJupiterMoons: false,
   showHome: false,
   showEclipses: false,
-  ambientMotion: true,
+  // Off: the Sun spin redraws the canvas ~17 times a second, +20 points of
+  // CPU on a Galaxy Tab A8 wall tablet (measured 2026-11-27).
+  ambientMotion: false,
 };
 
 /** YAML key → resolved key for every boolean option. */

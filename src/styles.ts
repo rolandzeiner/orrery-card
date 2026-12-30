@@ -4,14 +4,13 @@ import { css } from "lit";
 // the boundary, so var(--primary-text-color) etc. follow the HA theme.
 //
 // Token tiers (ha-portfolio-design §4): HA design-system tokens first, then
-// this card's own --orr-* namespace. Two user-facing overrides are read from
-// a theme or card-mod:
+// this card's own --orr-* namespace. Three user-facing overrides are read
+// from a theme or card-mod:
 //   --orrery-accent-color    planets, "now" state         (default cyan)
 //   --orrery-accent-2-color  the Sun, the selected planet (default violet)
 //   --orrery-font            canvas + controls font        (default: HA font)
 export const cardStyles = css`
   :host {
-    color-scheme: light dark;
     display: block;
 
     container-type: inline-size;
@@ -109,9 +108,10 @@ export const cardStyles = css`
 
   /* ── Colour themes ───────────────────────────────────────────────────
      Layered over the appearance above: every theme sets the two accents;
-     in the space appearance it also sets the sky and the neutrals. Vibe is
-     the base, so it needs no rules of its own. Each theme's light-card
-     accents are darker, to keep small labels at 4.5:1 on white. The
+     in the space appearance Kenobi and Spock also set the sky and the
+     neutrals. Vibe is the base, so it needs no rules of its own. The
+     light-card accents of these three are darker, to keep small labels at
+     4.5:1 on white; the HA theme's are whatever the active theme sets. The
      --orrery-accent-color / --orrery-accent-2-color overrides still win. */
 
   /* HA theme: the active theme's primary and accent colours, on Vibe's
@@ -231,7 +231,12 @@ export const cardStyles = css`
     background: color-mix(in srgb, var(--orr-raise) 85%, transparent);
     color: var(--orr-ink);
     font-size: var(--ha-font-size-s, 0.857rem);
-    white-space: nowrap;
+    /* Its own width up to the card's, not the half that is left of 50%. */
+    box-sizing: border-box;
+    inline-size: max-content;
+    max-inline-size: calc(100% - 2 * var(--ha-space-2, 8px));
+    text-align: center;
+    text-wrap: balance;
     pointer-events: none;
   }
 
@@ -365,8 +370,8 @@ export const cardStyles = css`
   }
   .chip select {
     padding-inline-end: 30px;
-    /* Size to the chosen speed, not the longest option (Chromium, Safari
-       26+). Elsewhere the chip is just a little wider. */
+    /* Size to the chosen speed, not the longest option. A browser without
+       field-sizing just gets a slightly wider chip. */
     field-sizing: content;
   }
   .chip .chevron {
@@ -455,7 +460,9 @@ export const cardStyles = css`
 
   /* ── Narrow cards ─────────────────────────────────────────────────── */
   @container orrery-card (inline-size < 360px) {
-    :host {
+    /* On ha-card, not :host: the host is the container, and a container
+       never matches its own query. */
+    ha-card {
       --orr-pad-x: var(--ha-space-3, 12px);
       --orr-control-size: 36px;
     }

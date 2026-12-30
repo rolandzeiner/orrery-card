@@ -6,6 +6,8 @@ export interface HomeAssistant {
     language?: string;
     /** "language" | "system" | "12" | "24" */
     time_format?: string;
+    /** "language" | "system" | "DMY" | "MDY" | "YMD" */
+    date_format?: string;
     /** "local" | "server" */
     time_zone?: string;
   } & Record<string, unknown>;
@@ -63,7 +65,7 @@ export interface ResolvedConfig {
   ambientMotion: boolean;
 }
 
-// ── ha-form schema (for getConfigForm) ──────────────────────────────────
+// ── ha-form schema (for the editor) ─────────────────────────────────────
 // Subset of HA selector keys; canonical list lives in HA frontend
 // src/data/selector.ts.
 export type HASelector =
@@ -91,17 +93,17 @@ export type HASelector =
       };
     };
 
-export interface HaFormSelectorSchema {
+interface HaFormSelectorSchema {
   name: string;
   required?: boolean;
   selector: HASelector;
 }
-export interface HaFormGridSchema {
+interface HaFormGridSchema {
   type: "grid";
   name: "";
   schema: ReadonlyArray<HaFormSchema>;
 }
-export interface HaFormExpandableSchema {
+interface HaFormExpandableSchema {
   type: "expandable";
   name: string;
   title?: string;

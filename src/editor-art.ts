@@ -174,7 +174,7 @@ function svg(a: Art): string {
 
 const uri = (a: Art): string => `data:image/svg+xml,${encodeURIComponent(svg(a))}`;
 
-export type TileImage = string | { src: string; src_dark: string };
+type TileImage = string | { src: string; src_dark: string };
 
 /** The card in `theme`, drawn on `appearance`'s background. The theme
  *  appearance follows the dashboard, so it gets a light and a dark image. */

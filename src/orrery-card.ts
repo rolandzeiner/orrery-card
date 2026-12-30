@@ -18,6 +18,7 @@ import "./editor";
 import {
   CardFormat,
   DEFAULT_SPEED,
+  resolveDateOrder,
   resolveHour12,
   resolveTimeZone,
   SPEEDS,
@@ -91,8 +92,6 @@ export class OrreryCard extends LitElement {
   @state() private _toast = false;
   /** Set by an eclipse jump; any other move in time clears it. */
   @state() private _eclipse: EclipseStop | null = null;
-  /** Bumped when the date input or readout needs re-rendering. */
-  @state() private _uiRevision = 0;
 
   @query("canvas") private _canvas?: HTMLCanvasElement;
   @query(".stage") private _stage?: HTMLElement;
@@ -228,7 +227,7 @@ export class OrreryCard extends LitElement {
   protected override updated(changed: PropertyValues<this>): void {
     if (changed.has("hass")) this._hassKey = this._hassFingerprint();
     this._refreshPalette(false);
-    // The formatter depends on hass (language, zone, clock); swap it in.
+    // The formatter depends on hass (language, zone, date order, clock); swap it in.
     if (this._renderer && changed.has("hass")) {
       this._renderer.setTexts(this._fmt());
       this._renderer.setHome(resolveHome(this.hass));
@@ -371,7 +370,9 @@ export class OrreryCard extends LitElement {
     const key = `${fmt.isoDate(this._t)}|${this._selected}|${Math.floor(this._t / 3_600_000)}|${this._live}`;
     if (key !== this._uiKey) {
       this._uiKey = key;
-      this._uiRevision++;
+      // By name, so that it counts as a change of its own next to `hass`,
+      // which shouldUpdate skips when it comes alone.
+      this.requestUpdate("_t");
     }
   }
 
@@ -406,9 +407,10 @@ export class OrreryCard extends LitElement {
     const lang = resolveLang(this.hass);
     const tz = resolveTimeZone(this.hass);
     const hour12 = resolveHour12(this.hass);
-    const key = `${lang}|${tz}|${hour12}`;
+    const dateOrder = resolveDateOrder(this.hass);
+    const key = `${lang}|${tz}|${hour12}|${dateOrder}`;
     if (!this._format || key !== this._formatKey) {
-      this._format = new CardFormat(lang, tz, hour12);
+      this._format = new CardFormat(lang, tz, hour12, dateOrder);
       this._formatKey = key;
     }
     return this._format;
@@ -423,6 +425,7 @@ export class OrreryCard extends LitElement {
       resolveLang(h),
       resolveTimeZone(h),
       resolveHour12(h),
+      resolveDateOrder(h),
       h?.themes?.darkMode,
       h?.themes?.theme,
       h?.selectedTheme?.theme,
@@ -616,7 +619,7 @@ export class OrreryCard extends LitElement {
           <canvas
             tabindex="0"
             role="img"
-            aria-label=${fmt.t("card.canvas_label", { date: fmt.isoDate(this._t) })}
+            aria-label=${fmt.t("card.canvas_label", { date: fmt.spokenDate(this._t) })}
             @pointerdown=${this._onPointerDown}
             @pointermove=${this._onPointerMove}
             @pointerup=${this._onPointerUp}

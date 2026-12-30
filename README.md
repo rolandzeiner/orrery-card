@@ -36,7 +36,7 @@ The solar system in 3D for your Home Assistant dashboard: where the eight planet
 - **Time marks on every orbit**, in equal steps of time, so Mercury visibly speeds up near the Sun. Earth's orbit shows the months.
 - **Readouts and extras**: Moon phase and distances in the corners, the Moon, Jupiter's moons, the asteroid belt, Saturn's ring, Pluto, and where your home faces.
 - **Four colour themes on two backgrounds**: an always-dark sky, or your theme's card in light or dark mode.
-- **Light on wall tablets**: redraws only when something changes and pauses off screen. Works by keyboard and screen reader, in English and German.
+- **Light on wall tablets**: redraws only when something changes and pauses off screen. Works by keyboard and screen reader, in 13 languages.
 
 ## Installation
 
@@ -86,9 +86,9 @@ type: custom:orrery-card
 | `show_jupiter_moons` | `false` | Io, Europa, Ganymede and Callisto around Jupiter. Their distances are compressed so you can see them; their directions are real. |
 | `show_home` | `false` | A needle from Earth towards the sky straight above your home, from the location in Settings → System → General. Solid while the Sun is up there, dashed at night. |
 | `show_eclipses` | `false` | Buttons next to the date that jump to the previous or next solar or lunar eclipse. Needs `show_controls`. |
-| `ambient_motion` | `true` | Slowly rotates the Sun. Turn it off to save power on a wall tablet. It's always off if your device asks for reduced motion. |
+| `ambient_motion` | `false` | Slowly rotates the Sun. It keeps the screen redrawing, so leave it off on a wall tablet. It's always off if your device asks for reduced motion. |
 
-The card follows your Home Assistant language and falls back to English.
+The card follows your Home Assistant language: English, German, French, Italian, Spanish, Portuguese, Dutch, Swedish, Danish, Norwegian (Bokmål, also used for Nynorsk), Finnish, Chinese (Simplified, also used for Traditional) or Japanese. Any other language falls back to English. Dates are written the way your language writes them (FEB 6, 2027 in US English, 6. FEB 2027 in German, 2027年2月6日 in Japanese), or in the order set under Date format in your Home Assistant profile. Times follow the profile's 12/24-hour setting.
 
 ### Colour themes
 
@@ -99,7 +99,7 @@ The card follows your Home Assistant language and falls back to English.
 | `kenobi` | bright yellow | red | black sky, pale gold text |
 | `spock` | orange | lavender blue | black sky, peach text |
 
-The colour theme and the background combine freely. With `appearance: theme` on a light dashboard, each theme switches to darker shades of its colours, so small text stays readable on white.
+The colour theme and the background combine freely. With `appearance: theme` on a light dashboard, `vibe`, `kenobi` and `spock` switch to darker shades of their colours, so small text stays readable on white. `ha` keeps your theme's own.
 
 *Kenobi* and *Spock* are fan-made colour schemes. They aren't affiliated with or endorsed by the owners of those characters.
 
@@ -135,7 +135,6 @@ A display-only card for a wall tablet:
 ```yaml
 type: custom:orrery-card
 show_controls: false
-ambient_motion: false
 ```
 
 The inner planets, with exaggerated tilts, drawn on your theme:

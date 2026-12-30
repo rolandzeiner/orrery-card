@@ -24,7 +24,7 @@ import { observerAt, type HomeLocation } from "./home";
 
 export type EclipseBody = "solar" | "lunar";
 /** Astronomy Engine's EclipseKind values. */
-export type EclipseType = "penumbral" | "partial" | "annular" | "total";
+type EclipseType = "penumbral" | "partial" | "annular" | "total";
 
 export interface Eclipse {
   body: EclipseBody;
@@ -41,7 +41,7 @@ export interface Eclipse {
  * or the Moon (lunar) above the horizon at its peak. `sets` / `rises`: the
  * body sets or rises while it is under way. `unseen`: not at all.
  */
-export type HomeVisibility = "seen" | "sets" | "rises" | "unseen";
+type HomeVisibility = "seen" | "sets" | "rises" | "unseen";
 
 export interface HomeView {
   visibility: HomeVisibility;

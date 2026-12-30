@@ -39,6 +39,43 @@ export function resolveTimeZone(hass: HomeAssistant | undefined): string | undef
   return undefined;
 }
 
+const FIXED_ORDERS = {
+  DMY: ["day", "month", "year"],
+  MDY: ["month", "day", "year"],
+  YMD: ["year", "month", "day"],
+} as const;
+type FixedOrder = keyof typeof FIXED_ORDERS;
+
+/** HA's date-format profile setting. "language" (the default) writes dates the
+ *  language's way, "system" takes the order from the browser's locale, and the
+ *  other three name it. */
+type DateOrder = "language" | "system" | FixedOrder;
+
+const isFixedOrder = (order: string): order is FixedOrder => Object.hasOwn(FIXED_ORDERS, order);
+
+/** The order a locale writes a date in when the month is a word, "DMY" for
+ *  German. In numbers it can be another one: Swedish has 2027-02-06 but
+ *  6 feb. 2027. No locale is the browser's. */
+function localeOrder(locale: string | undefined): string {
+  const letters: Partial<Record<string, string>> = { day: "D", month: "M", year: "Y" };
+  return new Intl.DateTimeFormat(locale, {
+    calendar: "gregory",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  })
+    .formatToParts(0)
+    .map((part) => letters[part.type] ?? "")
+    .join("");
+}
+
+export function resolveDateOrder(hass: HomeAssistant | undefined): DateOrder {
+  const pref = hass?.locale?.date_format;
+  return pref === "system" || pref === "DMY" || pref === "MDY" || pref === "YMD"
+    ? pref
+    : "language";
+}
+
 /** HA's 12/24-hour profile setting → Intl's hour12 (undefined = locale). */
 export function resolveHour12(hass: HomeAssistant | undefined): boolean | undefined {
   const pref = hass?.locale?.time_format;
@@ -49,8 +86,8 @@ export function resolveHour12(hass: HomeAssistant | undefined): boolean | undefi
 
 const clean = (s: string): string => s.replace(/\./g, "").toLocaleUpperCase();
 
-/** Everything the card writes, localised for one language, time zone and
- *  clock setting. Rebuilt only when one of those changes. */
+/** Everything the card writes, localised for one language, time zone, date
+ *  order and clock setting. Rebuilt only when one of those changes. */
 export class CardFormat implements Texts {
   private readonly months: string[];
   private readonly parts: Intl.DateTimeFormat;
@@ -60,14 +97,21 @@ export class CardFormat implements Texts {
   private readonly relative: Intl.RelativeTimeFormat;
   private readonly numbers = new Map<number, Intl.NumberFormat>();
   private readonly percent: Intl.NumberFormat;
+  private readonly date: Intl.DateTimeFormat;
+  private readonly spoken: Intl.DateTimeFormat;
+  /** Set when the date order isn't the language's own. */
+  private readonly fixedOrder: FixedOrder | undefined;
 
   constructor(
     readonly lang: string,
     readonly timeZone: string | undefined,
     hour12: boolean | undefined,
+    dateOrder: DateOrder = "language",
   ) {
-    const tz = timeZone ? { timeZone } : {};
-    const monthFmt = new Intl.DateTimeFormat(lang, { month: "short", timeZone: "UTC" });
+    // Gregorian in every language, like the date input and the orbit's year
+    // marks: Thai and Persian would count their own years.
+    const tz = { calendar: "gregory", ...(timeZone ? { timeZone } : {}) };
+    const monthFmt = new Intl.DateTimeFormat(lang, { ...tz, month: "short", timeZone: "UTC" });
     this.months = Array.from({ length: 12 }, (_, m) =>
       clean(monthFmt.format(Date.UTC(2001, m, 15))),
     );
@@ -92,6 +136,17 @@ export class CardFormat implements Texts {
     });
     this.relative = new Intl.RelativeTimeFormat(lang, { numeric: "auto" });
     this.percent = new Intl.NumberFormat(lang, { style: "percent", maximumFractionDigits: 0 });
+    // Only the order comes from the browser: the words stay in the card's
+    // language, like everything around them.
+    const order = dateOrder === "system" ? localeOrder(undefined) : dateOrder;
+    this.fixedOrder = isFixedOrder(order) && order !== localeOrder(lang) ? order : undefined;
+    this.date = new Intl.DateTimeFormat(lang, {
+      ...tz,
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+    this.spoken = new Intl.DateTimeFormat(lang, { ...tz, dateStyle: "long" });
   }
 
   t(key: string, vars?: Record<string, string | number>): string {
@@ -114,7 +169,7 @@ export class CardFormat implements Texts {
     return this.t("card.au", { value: this.num(value, digits) });
   }
 
-  /** Light travel time for a distance, as "14 min" or "1.3 h". */
+  /** Light travel time for a distance, as "14 min" or "4.2 h". */
   lightTime(au: number): string {
     const minutes = lightSeconds(au) / 60;
     return minutes >= 90
@@ -138,6 +193,32 @@ export class CardFormat implements Texts {
   /** yyyy-mm-dd in the user's zone, for the date input. */
   isoDate(t: number): string {
     return this.iso.format(t);
+  }
+
+  /** The date written out, for the screen-reader label: "February 6, 2027". */
+  spokenDate(t: number): string {
+    return this.spoken.format(t);
+  }
+
+  /** The big date: the language's own order, words and separators ("FEB 6,
+   *  2027", "6. FEB 2027", "6.2.2027", "2027年2月6日"), or another order set in
+   *  the HA profile, with the month as a word ("6 FEB 2027"). */
+  private bigDate(t: number, [year, month, day]: [number, number, number]): string {
+    if (this.fixedOrder) {
+      const values = { day: String(day), month: this.monthLabel(month - 1), year: String(year) };
+      return FIXED_ORDERS[this.fixedOrder].map((part) => values[part]).join(" ");
+    }
+    return this.date
+      .formatToParts(t)
+      .map(({ type, value }) => {
+        if (type === "month") return value.replace(/\./g, "");
+        // Filler words, as in "28 de ago. de 2027", make the line so wide
+        // that it runs into the corner readouts.
+        if (type === "literal" && /\p{Script=Latin}/u.test(value)) return " ";
+        return value;
+      })
+      .join("")
+      .toLocaleUpperCase(this.lang);
   }
 
   monthLabel(month: number): string {
@@ -209,7 +290,7 @@ export class CardFormat implements Texts {
           ? this.eclipseName(eclipse)
           : this.offset(t, state.now);
     return {
-      big: `${String(day).padStart(2, "0")} ${this.monthLabel(month - 1)} ${year}`,
+      big: this.bigDate(t, [year, month, day]),
       sub: `${clean(this.weekday.format(t))} · ${this.time.format(t)}`,
       tag: tag.toLocaleUpperCase(this.lang),
       ...(eclipse
